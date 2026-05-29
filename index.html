@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Your Bags | West Coast Superstar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #C8102E;
+    --red-dark: #9B0A1E;
+    --red-glow: rgba(200, 16, 46, 0.35);
+    --black: #111111;
+    --dark: #1A1A1A;
+    --white: #FFFFFF;
+    --gray: rgba(255, 255, 255, 0.55);
+    --gold: #FFD23F;
+    --gold-dim: rgba(255, 210, 63, 0.15);
+    --green: #22C55E;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background: var(--black);
+  }
+
+  /* ── BACKGROUND ── */
+  .bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(200, 16, 46, 0.09) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 85%, rgba(200, 16, 46, 0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 60% 40%, rgba(255, 210, 63, 0.03) 0%, transparent 50%),
+      var(--black);
+    z-index: -2;
+  }
+
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+  }
+
+  .particle-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    opacity: 0.08;
+    animation: particleFloat linear infinite;
+    border-radius: 2px;
+  }
+
+  @keyframes particleFloat {
+    0%   { transform: translateY(110vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(540deg); }
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    width: 100%;
+    max-width: 520px;
+    padding: 20px 20px 28px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* ── LOGO ── */
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+    animation: slideDown 0.6s ease-out;
+  }
+
+  .logo-wrap img {
+    width: 80%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    margin-bottom: 20px;
+    animation: slideDown 0.6s ease-out;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    line-height: 1.0;
+    color: var(--white);
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+  }
+
+  .header h1 .accent { color: var(--gold); }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SUITCASE SECTION ── */
+  .suitcase-section {
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s ease-out 0.15s both;
+  }
+
+  .suitcase-visual {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .suitcase-emoji {
+    font-size: 86px;
+    display: block;
+    line-height: 1.1;
+    filter: drop-shadow(0 6px 24px rgba(200, 16, 46, 0.28));
+    transition: filter 0.3s ease;
+  }
+
+  /* Twemoji img swap for suitcase */
+  .suitcase-emoji img {
+    width: 86px;
+    height: 86px;
+    display: block;
+  }
+
+  .suitcase-emoji.bump {
+    animation: suitcaseBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes suitcaseBump {
+    0%   { transform: scale(1) rotate(0deg); }
+    25%  { transform: scale(1.22) rotate(-9deg); }
+    50%  { transform: scale(1.18) rotate(8deg); }
+    75%  { transform: scale(1.12) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .suitcase-emoji.all-packed {
+    animation: allPackedDance 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    filter: drop-shadow(0 6px 32px rgba(255, 210, 63, 0.55));
+  }
+
+  @keyframes allPackedDance {
+    0%   { transform: scale(1)    rotate(0deg); }
+    20%  { transform: scale(1.35) rotate(-14deg); }
+    40%  { transform: scale(1.35) rotate(14deg); }
+    60%  { transform: scale(1.25) rotate(-8deg); }
+    80%  { transform: scale(1.25) rotate(8deg); }
+    100% { transform: scale(1.15) rotate(0deg); }
+  }
+
+  .suitcase-count {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    background: var(--red);
+    color: white;
+    font-weight: 800;
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--black);
+    box-shadow: 0 2px 12px rgba(200, 16, 46, 0.55);
+    transition: background 0.3s ease;
+  }
+
+  .suitcase-count.gold {
+    background: var(--gold);
+    color: #111;
+    box-shadow: 0 2px 16px rgba(255, 210, 63, 0.5);
+  }
+
+  /* ── PROGRESS ── */
+  .progress-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .progress-label .highlight { color: var(--gold); }
+
+  .progress-bar-bg {
+    width: 100%;
+    max-width: 280px;
+    height: 7px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), #ff6b4a, var(--gold));
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── HINT BAR ── */
+  .hint-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(255, 210, 63, 0.22);
+    border-radius: 50px;
+    padding: 7px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+    animation: fadeUp 0.6s ease-out 0.25s both;
+  }
+
+  .hint-bar .tap-icon {
+    animation: tapBounce 1.2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes tapBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(3px); }
+  }
+
+  .hint-bar.done {
+    background: rgba(200, 16, 46, 0.1);
+    border-color: rgba(200, 16, 46, 0.3);
+    color: #ff8080;
+  }
+
+  /* ── ITEM GRID ── */
+  .item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+    animation: fadeUp 0.6s ease-out 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .item-card {
+    position: relative;
+    background: var(--dark);
+    border: 2px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px 8px 13px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+  }
+
+  .item-card:hover:not(.is-packed) {
+    transform: translateY(-5px) scale(1.04);
+    border-color: var(--red);
+    background: rgba(200, 16, 46, 0.09);
+    box-shadow: 0 10px 32px rgba(200, 16, 46, 0.18);
+  }
+
+  .item-card:active:not(.is-packed) {
+    transform: scale(0.93);
+    transition: transform 0.1s ease;
+  }
+
+  /* Emoji icon — text by default, Twemoji img when CDN available */
+  .item-emoji {
+    font-size: 40px;
+    display: block;
+    line-height: 1.2;
+    margin: 0 auto 6px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Twemoji replaces text with <img> — keep it sized correctly */
+  .item-emoji img {
+    width: 42px;
+    height: 42px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .item-card:hover:not(.is-packed) .item-emoji {
+    animation: itemWiggle 0.4s ease;
+  }
+
+  @keyframes itemWiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25%       { transform: rotate(-9deg) scale(1.15); }
+    50%       { transform: rotate(9deg) scale(1.15); }
+    75%       { transform: rotate(-4deg) scale(1.08); }
+  }
+
+  .item-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    transition: opacity 0.3s ease;
+    display: block;
+  }
+
+  /* Packed state */
+  .item-card.is-packed {
+    cursor: default;
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.055);
+  }
+
+  .item-card.is-packed .item-emoji { opacity: 0.18; }
+  .item-card.is-packed .item-label { opacity: 0.18; }
+
+  .packed-check {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  .packed-check svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .item-card.is-packed .packed-check { opacity: 1; }
+
+  /* Pack-out animation */
+  .item-card.packing-out {
+    animation: packOut 0.4s ease forwards;
+  }
+
+  @keyframes packOut {
+    0%   { transform: scale(1); opacity: 1; }
+    40%  { transform: scale(1.18); opacity: 0.9; }
+    100% { transform: scale(0.85); opacity: 0.4; }
+  }
+
+  /* ── FLYING ITEM ── */
+  .flying-item {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 40px;
+    height: 40px;
+  }
+
+  .flying-item img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── REVEAL / PRIZE CARD ── */
+  .reveal { display: none; }
+
+  .reveal.show {
+    display: block;
+    animation: revealSlide 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes revealSlide {
+    from { opacity: 0; transform: translateY(44px) scale(0.88); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .prize-card {
+    background: var(--dark);
+    border: 2px solid var(--red);
+    border-radius: 20px;
+    padding: 30px 24px 26px;
+    margin-top: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prize-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  }
+
+  .prize-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200, 16, 46, 0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .prize-card > * { position: relative; z-index: 1; }
+
+  .win-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 5px;
+  }
+
+  .prize-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .prize-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 76px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .prize-price .each {
+    font-size: 26px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* ── PROMO CODE BOX ── */
+  .code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 210, 63, 0.07);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 24px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0 auto 18px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .code-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 210, 63, 0.0);
+    transition: background 0.2s ease;
+  }
+
+  .code-box:hover::before,
+  .code-box:active::before {
+    background: rgba(255, 210, 63, 0.06);
+  }
+
+  .code-box:active { transform: scale(0.97); }
+
+  .code-box.copied {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.07);
+  }
+
+  .code-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3.5px;
+    color: rgba(255, 210, 63, 0.65);
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .code-box.copied .code-label { color: rgba(34, 197, 94, 0.65); }
+
+  .code-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    line-height: 1;
+    position: relative;
+  }
+
+  .code-box.copied .code-value { color: var(--green); }
+
+  .code-tap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 210, 63, 0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .code-box:hover .code-tap { color: rgba(255, 210, 63, 0.7); }
+  .code-box.copied .code-tap { color: rgba(34, 197, 94, 0.6); }
+
+  .code-tap-icon {
+    width: 12px; height: 12px;
+    opacity: 0.7;
+  }
+
+  /* ── URGENCY ── */
+  .urgency {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 1.5s ease infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.45; transform: scale(0.65); }
+  }
+
+  .pitch {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 22px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 23px;
+    text-decoration: none;
+    padding: 17px 46px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 22px var(--red-glow);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px var(--red-glow);
+    background: var(--red-dark);
+  }
+
+  .details {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .details-line {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.32);
+    line-height: 1.85;
+    font-weight: 500;
+  }
+
+  .details-line strong {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+  }
+
+  /* ── CONFETTI ── */
+  .confetti-explosion {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  @keyframes confetti-fall {
+    0%   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(0.25); }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 22px;
+    animation: fadeUp 0.6s ease-out 0.5s both;
+  }
+
+  .footer-text {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.14);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 400px) {
+    .container { padding: 16px 14px 24px; }
+    .header h1 { font-size: 44px; }
+    .suitcase-emoji { font-size: 70px; }
+    .suitcase-emoji img { width: 70px; height: 70px; }
+    .item-emoji { font-size: 32px; }
+    .item-emoji img { width: 34px; height: 34px; }
+    .item-card { padding: 14px 6px 11px; border-radius: 12px; }
+    .item-grid { gap: 8px; }
+    .prize-price { font-size: 62px; }
+    .prize-title { font-size: 30px; }
+    .prize-card { padding: 24px 16px 22px; }
+    .cta-btn { font-size: 20px; padding: 15px 32px; }
+    .code-value { font-size: 40px; letter-spacing: 6px; }
+  }
+
+  html { overflow: auto; }
+  body { overflow-x: hidden; }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg-grid"></div>
+<div class="particle-bg" id="particleBg"></div>
+
+<div class="container">
+
+  <!-- Logo -->
+  <div class="logo-wrap">
+    <img src="west-coast-superstar-logo.png" alt="Mike Ferry's Superstar Retreat" />
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Pack Your Bags · Reveal Your Deal</div>
+    <h1>PACK YOUR <span class="accent">BAGS</span></h1>
+    <p class="subtitle">Pack all 9 items into your suitcase to unlock your exclusive Superstar deal.</p>
+  </div>
+
+  <!-- Suitcase -->
+  <div class="suitcase-section">
+    <div class="suitcase-visual">
+      <span class="suitcase-emoji" id="suitcaseEmoji">🧳</span>
+      <div class="suitcase-count" id="suitcaseCount">0</div>
+    </div>
+    <div class="progress-section">
+      <div class="progress-label">
+        <span id="packedLabel">0</span> <span class="highlight">/ 9</span> items packed
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hint -->
+  <div class="hint-bar" id="hintBar">
+    <span class="tap-icon">👆</span>
+    Tap each item to pack it
+  </div>
+
+  <!-- 3×3 Item Grid -->
+  <div class="item-grid" id="itemGrid"></div>
+
+  <!-- Prize reveal -->
+  <div class="reveal" id="reveal">
+    <div class="prize-card">
+
+      <div class="win-label">🎫 You're Only Missing Your Ticket!</div>
+
+      <div class="prize-title">WEST COAST<br>SUPERSTAR TICKETS</div>
+
+      <div class="prize-price">$400 <span class="each">EACH</span></div>
+
+      <!-- Copyable promo code -->
+      <div class="code-box" id="codeBox" onclick="copyCode()">
+        <span class="code-label">Discount Code</span>
+        <span class="code-value">SUMMER</span>
+        <span class="code-tap" id="codeTap">
+          <svg class="code-tap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="1" width="9" height="11" rx="1.5"/>
+            <path d="M2 5 L2 14 Q2 15 3 15 L11 15"/>
+          </svg>
+          Tap to Copy
+        </span>
+      </div>
+
+      <div class="urgency">
+        <span class="pulse-dot"></span>
+        This offer expires when you leave this page
+      </div>
+
+      <p class="pitch">
+        One last weekend — we're bringing back early bird pricing one final time. Grab your tickets before this offer is gone for good.
+      </p>
+
+      <a href="https://www.mikeferry.com/?add-to-cart=744049" class="cta-btn" target="_blank" rel="noopener">
+        Claim My $400 Tickets Now →
+      </a>
+
+      <div class="details">
+        <div class="details-line">
+          <strong>Mike Ferry's West Coast Superstar Retreat</strong>
+        </div>
+        <div class="details-line">Bonus Day: June 1 · Main Event: June 2–5 · San Diego</div>
+        <div class="details-line">Use code <strong>SUMMER</strong> at checkout · Up to 2 tickets per person.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">© 2026 Mike Ferry Organization</div>
+  </div>
+
+</div>
+
+<div class="confetti-explosion" id="confettiExplosion"></div>
+
+<script>
+// ── ITEMS ──
+// Emoji text always shows everywhere. Twemoji (loaded below) upgrades
+// them to consistent Twitter-style images when internet is available.
+const ITEMS = [
+  { id: 'shirt',   emoji: '👔',  label: 'Dress Shirt'    },
+  { id: 'shoes',   emoji: '👞',  label: 'Dress Shoes'    },
+  { id: 'cards',   emoji: '💳',  label: 'Business Cards' },
+  { id: 'phone',   emoji: '📱',  label: 'Phone'          },
+  { id: 'notepad', emoji: '📓',  label: 'Notepad'        },
+  { id: 'pen',     emoji: '✏️', label: 'Pen'            },
+  { id: 'shades',  emoji: '🕶️', label: 'Sunglasses'    },
+  { id: 'watch',   emoji: '⌚',  label: 'Watch'          },
+  { id: 'laptop',  emoji: '💻',  label: 'Laptop'         },
+];
+
+// Checkmark SVG for packed state
+const CHECK_SVG = `<svg viewBox="0 0 28 28" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="14" r="12" stroke="#22C55E" stroke-width="2" opacity="0.3"/>
+  <polyline points="8 14 12 18 20 10"/>
+</svg>`;
+
+const TOTAL = ITEMS.length;
+let packedCount = 0;
+const packed = new Set();
+
+// ── BUILD GRID ──
+function buildGrid() {
+  const grid = document.getElementById('itemGrid');
+  grid.innerHTML = '';
+  ITEMS.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.id = `item-${item.id}`;
+    card.innerHTML = `
+      <span class="item-emoji">${item.emoji}</span>
+      <span class="item-label">${item.label}</span>
+      <div class="packed-check">${CHECK_SVG}</div>
+    `;
+    card.addEventListener('click', () => packItem(item));
+    grid.appendChild(card);
+  });
+}
+
+// ── PACK ITEM ──
+function packItem(item) {
+  if (packed.has(item.id)) return;
+  packed.add(item.id);
+
+  const cardEl   = document.getElementById(`item-${item.id}`);
+  const suitEl   = document.getElementById('suitcaseEmoji');
+  const cardRect = cardEl.getBoundingClientRect();
+  const suitRect = suitEl.getBoundingClientRect();
+
+  // Kick-out animation on the card
+  cardEl.classList.add('packing-out');
+
+  // Spawn flying icon — use Twemoji img if it loaded, else emoji text
+  const flyer = document.createElement('div');
+  flyer.className = 'flying-item';
+  const srcImg = cardEl.querySelector('.item-emoji img');
+  if (srcImg) {
+    flyer.innerHTML = `<img src="${srcImg.src}" style="width:38px;height:38px;" alt="">`;
+  } else {
+    flyer.style.fontSize = '36px';
+    flyer.style.lineHeight = '1';
+    flyer.textContent = item.emoji;
+  }
+  flyer.style.left = (cardRect.left + cardRect.width  / 2 - 20) + 'px';
+  flyer.style.top  = (cardRect.top  + cardRect.height / 2 - 20) + 'px';
+  flyer.style.transition = 'none';
+  document.body.appendChild(flyer);
+
+  // Target: center of suitcase
+  const targetX = suitRect.left + suitRect.width  / 2 - 20;
+  const targetY = suitRect.top  + suitRect.height / 2 - 20;
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    flyer.style.transition = 'left 0.48s cubic-bezier(0.4,0,0.2,1), top 0.48s cubic-bezier(0.4,0,0.2,1), transform 0.48s ease, opacity 0.3s ease 0.2s';
+    flyer.style.left      = targetX + 'px';
+    flyer.style.top       = targetY + 'px';
+    flyer.style.transform = 'scale(0.08)';
+    flyer.style.opacity   = '0';
+  }));
+
+  // Mark card packed
+  setTimeout(() => {
+    cardEl.classList.remove('packing-out');
+    cardEl.classList.add('is-packed');
+  }, 300);
+
+  // After flyer lands: update state
+  setTimeout(() => {
+    flyer.remove();
+    packedCount++;
+    updateProgress();
+    bumpSuitcase(packedCount === TOTAL);
+    if (packedCount === TOTAL) setTimeout(triggerWin, 750);
+  }, 500);
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const pct = (packedCount / TOTAL) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('packedLabel').textContent  = packedCount;
+  const countEl = document.getElementById('suitcaseCount');
+  countEl.textContent = packedCount;
+  if (packedCount === TOTAL) countEl.classList.add('gold');
+}
+
+// ── SUITCASE BUMP ──
+function bumpSuitcase(isFinal) {
+  const el = document.getElementById('suitcaseEmoji');
+  el.classList.remove('bump', 'all-packed');
+  void el.offsetWidth;
+  el.classList.add(isFinal ? 'all-packed' : 'bump');
+  if (!isFinal) setTimeout(() => el.classList.remove('bump'), 450);
+}
+
+// ── WIN ──
+function triggerWin() {
+  const hint = document.getElementById('hintBar');
+  hint.className = 'hint-bar done';
+  hint.innerHTML = '&#127915; Your bag is packed! Claim your deal below.';
+
+  launchConfetti();
+
+  setTimeout(() => {
+    const revealEl = document.getElementById('reveal');
+    revealEl.classList.add('show');
+    setTimeout(() => {
+      revealEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }, 650);
+}
+
+// ── COPY CODE ──
+function copyCode() {
+  const box  = document.getElementById('codeBox');
+  const tap  = document.getElementById('codeTap');
+
+  navigator.clipboard.writeText('SUMMER').then(() => {
+    box.classList.add('copied');
+    tap.innerHTML = `<svg class="code-tap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg> Copied!`;
+
+    setTimeout(() => {
+      box.classList.remove('copied');
+      tap.innerHTML = `<svg class="code-tap-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="1" width="9" height="11" rx="1.5"/><path d="M2 5 L2 14 Q2 15 3 15 L11 15"/></svg> Tap to Copy`;
+    }, 2200);
+  }).catch(() => {
+    // Fallback for older browsers
+    box.classList.add('copied');
+    tap.textContent = 'Code: SUMMER';
+    setTimeout(() => {
+      box.classList.remove('copied');
+      tap.textContent = 'Tap to Copy';
+    }, 2200);
+  });
+}
+
+// ── CONFETTI BURST ──
+function launchConfetti() {
+  const container = document.getElementById('confettiExplosion');
+  const colors = ['#C8102E', '#FFD23F', '#FFFFFF', '#FF6B6B', '#ffb347', '#C8102E'];
+
+  for (let i = 0; i < 110; i++) {
+    const p = document.createElement('div');
+    p.style.position = 'fixed';
+    p.style.left  = (25 + Math.random() * 50) + '%';
+    p.style.top   = (20 + Math.random() * 25) + '%';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+
+    if (Math.random() > 0.5) {
+      p.style.width  = (3 + Math.random() * 5) + 'px';
+      p.style.height = (10 + Math.random() * 18) + 'px';
+    } else {
+      const s = 6 + Math.random() * 10;
+      p.style.width  = s + 'px';
+      p.style.height = s + 'px';
+    }
+
+    const angle = Math.random() * Math.PI * 2;
+    const vel   = 180 + Math.random() * 520;
+    p.style.setProperty('--tx', (Math.cos(angle) * vel) + 'px');
+    p.style.setProperty('--ty', (Math.sin(angle) * vel - 80) + 'px');
+    p.style.setProperty('--r',  (Math.random() * 1080 - 540) + 'deg');
+
+    const dur = 0.9 + Math.random() * 1.6;
+    p.style.animation = `confetti-fall ${dur}s cubic-bezier(0.25,0.46,0.45,0.94) forwards`;
+    p.style.animationDelay = (Math.random() * 0.35) + 's';
+    container.appendChild(p);
+  }
+
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+// ── AMBIENT PARTICLES ──
+(function() {
+  const bg     = document.getElementById('particleBg');
+  const colors = ['#C8102E', '#FFFFFF', '#FFD23F'];
+  for (let i = 0; i < 22; i++) {
+    const p  = document.createElement('div');
+    p.className = 'particle';
+    p.style.left   = Math.random() * 100 + '%';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    const s  = 4 + Math.random() * 7;
+    p.style.width  = s + 'px';
+    p.style.height = (Math.random() > 0.5 ? s : s * 2.2) + 'px';
+    p.style.animationDuration = (12 + Math.random() * 18) + 's';
+    p.style.animationDelay   = -(Math.random() * 25) + 's';
+    bg.appendChild(p);
+  }
+})();
+
+// ── INIT ──
+buildGrid();
+
+// Progressive enhancement: upgrade emojis to consistent Twemoji images
+// when internet is available. Falls back silently to system emoji if not.
+(function() {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js';
+  s.crossOrigin = 'anonymous';
+  s.onload = function() {
+    twemoji.parse(document.getElementById('itemGrid'), { folder: 'svg', ext: '.svg' });
+    twemoji.parse(document.getElementById('suitcaseEmoji'), { folder: 'svg', ext: '.svg' });
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
